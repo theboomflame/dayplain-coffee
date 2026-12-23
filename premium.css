@@ -109,3 +109,81 @@ html{scroll-padding-top:5.7rem}
 .dayplain-coffee>.skip{position:fixed;z-index:40}
 @media(max-width:680px){html{scroll-padding-top:5.3rem}}
 @media(max-width:345px){html{scroll-padding-top:6rem}}
+
+/* Dayplain: hard cuts, cobalt panels, and a workspace made for weighing. */
+.origin-opening .project-copy h1 em{font-style:normal;color:#2b42a8;border-bottom:.06em solid #1835a3}
+.origin-opening figure{position:relative}
+.origin-opening figure::after{content:'';position:absolute;inset:auto 0 0;height:.54rem;background:linear-gradient(90deg,#e7cf61 0 33.3%,#dc9f8e 33.3% 66.65%,#aebde0 66.65% 100%);pointer-events:none}
+.origin-opening .project-copy h1{animation:dayplain-type .61s cubic-bezier(.12,.68,.23,1) both}
+.origin-opening figure img{animation:dayplain-frame .85s cubic-bezier(.12,.68,.23,1) both}
+@keyframes dayplain-type{from{clip-path:inset(0 0 24% 0);transform:translateX(-1.05rem);opacity:.64}to{clip-path:inset(0);transform:none;opacity:1}}
+@keyframes dayplain-frame{from{clip-path:inset(0 0 0 10%);transform:scale(1.08)}to{clip-path:inset(0);transform:none}}
+.daily-counter{background:#1835a3;color:#fff6df}
+.daily-counter h2{max-width:12ch}
+.daily-counter p{max-width:32rem}
+.daily-worktop{background:#fff8e4;color:#17318f;padding:clamp(1.1rem,3vw,2.3rem);border-left:.45rem solid #edcd67}
+.daily-dial{display:grid;grid-template-columns:1fr 1fr;align-items:start;column-gap:.9rem}
+.daily-dial label{align-self:end;margin:0 0 .45rem}
+.daily-dial label[for=grams]{grid-area:1/1}
+.daily-dial input{grid-area:2/1}
+.daily-dial label[for=ratio]{grid-area:1/2}
+.daily-dial select{grid-area:2/2}
+.daily-dial button{grid-area:3/1/-1/-1;justify-self:start;margin-top:1rem}
+.daily-dial output{grid-area:4/1/-1/-1;line-height:1.4}
+.daily-result-motion{animation:dayplain-result .4s ease-out both}
+@keyframes dayplain-result{from{transform:translateX(-.25rem);background:#e9d681}to{transform:none;background:#e5e7f1}}
+.cup-check{background:#dee6f6}
+.daily-tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#8594bf;border:1px solid #8594bf}
+.daily-tips div{padding:clamp(.8rem,3vw,2rem);background:#edf0f8;color:#1835a3}
+.daily-tips strong{font-size:1.2rem}
+.daily-tips h3{margin:.6rem 0}
+.daily-tips p{color:#253363;margin:.55rem 0 0}
+.cup-photo{background:#e0e7f5}
+.cup-photo figure img{aspect-ratio:3/2;object-fit:cover}
+.dayplain-coffee .project-detail:not(.project-guide) figure img{transition:transform .6s cubic-bezier(.16,.6,.19,1)}
+.dayplain-coffee [data-shot] figure img{transition:clip-path .75s cubic-bezier(.17,.67,.22,1),transform .8s cubic-bezier(.17,.67,.22,1)}
+.dayplain-coffee [data-shot="verge"] figure img{clip-path:inset(0 8% 0 0);transform:translateX(-.75rem)}
+.dayplain-coffee .project-card>a:hover figure img{transform:translateY(-7px)}
+@media(max-width:640px){.daily-tips{grid-template-columns:1fr}.daily-dial{column-gap:.45rem}.daily-dial input,.daily-dial select{min-width:0}}
+
+
+
+/* Content stays readable if animation, or the enhancement script, isn't available. */
+main>section:first-child .intro h1,main>section.intro:first-child h1,
+.project-detail .project-return,.project-guide h1{animation:scene-heading .68s cubic-bezier(.2,.67,.18,1) both}
+@keyframes scene-heading{from{opacity:.65;transform:translateY(.72rem)}to{opacity:1;transform:none}}
+
+[data-shot] .project-heading h2,[data-shot] .split h2,[data-shot] .twin h2,[data-shot] .feature-grid h2,
+[data-shot] .project-split h2,[data-shot] .project-card h3,[data-shot] .project-guide-body h2{
+  transition:transform .65s cubic-bezier(.18,.65,.22,1),opacity .55s ease;
+}
+[data-shot="verge"] .project-heading h2,[data-shot="verge"] .split h2,[data-shot="verge"] .twin h2,
+[data-shot="verge"] .feature-grid h2,[data-shot="verge"] .project-split h2,[data-shot="verge"] .project-card h3,
+[data-shot="verge"] .project-guide-body h2{transform:translateY(.48rem);opacity:.77}
+
+@media(prefers-reduced-motion:reduce){
+  [data-shot="verge"] :is(h2,h3,img){transform:none!important;opacity:1!important;filter:none!important;clip-path:none!important}
+}
+
+.daily-dial{grid-template-rows:repeat(4,auto)}
+.daily-dial button{grid-area:3/1/4/3}
+.daily-dial output{grid-area:4/1/5/3}
+
+.origin-opening{background:#1835a3}
+.dayplain-coffee .origin-opening .project-copy p,.origin-opening .project-copy,.dayplain-coffee .origin-opening .project-copy h1{color:#fff5de}
+.origin-opening .project-copy h1 em{color:#f0d172;text-decoration:none;border-bottom:0}
+.origin-opening .project-button{background:#fff5de;color:#1835a3;border-color:#fff5de}
+.origin-opening figure{margin:clamp(0rem,2.6vw,2.4rem);margin-left:0;box-shadow:0 0 0 1px #9badf2a6}
+.origin-opening figure img{object-position:52% 54%}
+.dayplain-coffee .project-cards{counter-reset:origin}
+.dayplain-coffee .project-card{counter-increment:origin}
+.dayplain-coffee .project-card figure{position:relative}
+.dayplain-coffee .project-card figure::before{
+  content:"0" counter(origin);position:absolute;inset:auto auto .08em .13em;
+  font-size:clamp(3.2rem,12vw,12.5rem);line-height:1;font-weight:700;letter-spacing:-.12em;
+  color:#1835a32a;
+}
+.dayplain-coffee .project-card figure img{position:relative}
+@media(max-width:780px){.origin-opening figure{margin:0}.origin-opening{border-bottom:0}}
+
+.origin-opening figure{height:auto}
