@@ -169,7 +169,7 @@ main>section:first-child .intro h1,main>section.intro:first-child h1,
 .daily-dial button{grid-area:3/1/4/3}
 .daily-dial output{grid-area:4/1/5/3}
 
-.origin-opening{background:#1835a3}
+.dayplain-coffee.project-home .origin-opening{background:#1835a3}
 .dayplain-coffee .origin-opening .project-copy p,.origin-opening .project-copy,.dayplain-coffee .origin-opening .project-copy h1{color:#fff5de}
 .origin-opening .project-copy h1 em{color:#f0d172;text-decoration:none;border-bottom:0}
 .origin-opening .project-button{background:#fff5de;color:#1835a3;border-color:#fff5de}
